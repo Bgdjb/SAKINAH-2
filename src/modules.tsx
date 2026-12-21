@@ -12,7 +12,7 @@ export function QuranPage(){
   const [loading,setLoading]=useState(false);
   const [error,setError]=useState("");
   const [query,setQuery]=useState("");
-  const [bookmarks,setBookmarks]=useState<string[]>(()=>readStore("sakinah-bookmarks"));
+  const [bookmarks,setBookmarks]=useState<string[]>(()=>readStore("sakinah-bookmarks",[]));
   const [lastRead,setLastRead]=useState<number>(()=>Number(localStorage.getItem("sakinah-last-surah")||1));
   const [audio,setAudio]=useState<HTMLAudioElement|null>(null);
   const [playing,setPlaying]=useState<number|null>(null);
