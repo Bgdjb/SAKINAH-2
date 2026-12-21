@@ -1,47 +1,40 @@
 # SAKINAH | سَكِينَة
 
-**رفيقك إلى الطمأنينة** — Arabic-first Islamic learning and wellbeing PWA.
+**رفيقك إلى الطمأنينة** — تطبيق عربي أولًا للقرآن والأذكار والصلاة والمعرفة الإسلامية.
 
-## Current foundation
-- Responsive Arabic-first interface with RTL layout.
-- English-ready architecture and reusable navigation.
-- Quran, adhkar, discovery and library section foundations.
-- Noor Journey educational game prototype.
-- Five planned worlds and 50 stage outlines.
-- Interactive sample quiz with explanations.
-- Dark/light theme toggle.
-- PWA manifest and basic service-worker shell.
-- GitHub Pages Vite base path configured for `/SAKINAH-2/`.
+## Implemented in this version
+- Responsive RTL React + TypeScript application, dark/light appearance.
+- Quran surah index and reading from AlQuran Cloud API.
+- Uthmani Arabic text and Alafasy verse recitation playback.
+- Quran bookmarks and last-opened surah saved locally.
+- A small adhkar collection with source references and local counters.
+- Prayer times by city using AlAdhan API, calculation method 5 (Egyptian authority).
+- Qibla bearing using browser geolocation only after explicit user action.
+- Discover page linking to source and reference providers.
+- Local FAQ helper with clear limits; not a connected AI model or fatwa service.
+- Noor Journey: five world outlines, fifty planned stages, a Three.js portal scene, and a small sample quiz.
+- PWA manifest, SVG icon, service worker shell cache, and caching for previously opened Quran API responses.
 
 ## Run locally
 ```bash
 npm install
 npm run dev
-```
-
-## Build
-```bash
 npm run build
 npm run preview
 ```
 
-## Deploy to GitHub Pages
-Enable GitHub Pages using GitHub Actions, with a workflow that installs dependencies, runs `npm run build`, and publishes the `dist` directory.
+## GitHub Pages
+The repository workflow builds the Vite app and deploys the dist directory through GitHub Actions. GitHub Pages must be enabled for this repository with the source set to **GitHub Actions** in Settings → Pages. The deployment URL is expected to be:
+https://bgdjb.github.io/SAKINAH-2/
 
-## Important content policy
-This repository currently contains interface foundations and sample educational questions. It is not a complete Quran, prayer-time, tafsir, hadith or verified content database. Do not publish religious text or rulings without a reliable source, licensing review and qualified content review.
+## Important limitations
+- Prayer times are estimates from AlAdhan and may differ from the local official authority or mosque.
+- Quran text, audio and prayer data require an internet connection on first use; only previously fetched Quran API responses are cached.
+- This is not a complete offline Quran/audio package.
+- Tafsir, full hadith library, seerah, books and comprehensive daily adhkar still need verified content, licensing checks and review.
+- The AI area is currently a local FAQ. A real AI integration requires a secure backend and server-side API secret.
+- Noor Journey has a Three.js visual prototype and sample quiz. Its fifty stages and mini-games are not fully authored or playable yet.
+- No user accounts or cloud synchronization are implemented. Bookmarks and counters remain on the current browser/device.
 
-## Planned modules
-- Quran text, tafsir and bookmarks.
-- Adhkar and duas with verified references.
-- Prayer times and Qibla with user permission.
-- Hadith and Seerah reference library.
-- Islamic books and reading tools.
-- Noor Journey 3D environments and mini-games.
-- Offline content packs and progress persistence.
-
-## Technology
-React, TypeScript, Vite, Lucide icons and a progressive web app shell. Three.js / React Three Fiber will be introduced when the first optimized 3D world is implemented.
-
-## License
-Project source license and third-party asset licenses must be decided and documented before public redistribution.
+## Content sources and safety
+See [CONTENT-SOURCES-AND-SAFETY.md](docs/CONTENT-SOURCES-AND-SAFETY.md) for data sources, privacy, licensing and assistant boundaries.
