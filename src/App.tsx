@@ -2,10 +2,11 @@ import { useMemo, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { BookOpen, Compass, MoonStar, Sparkles, Heart, Search, Menu, ChevronLeft, ChevronDown, Volume2, Sun, Library, Clock3, Gamepad2, Home, Settings2, CircleHelp, Check, X, ArrowLeft, Star, ShieldCheck } from "lucide-react";
 import { worlds, quiz } from "./gameData";
+import { QuranPage, AdhkarPage, PrayerPage, DiscoverPage, AssistantPage } from "./modules";
 
-type Section = "home" | "quran" | "adhkar" | "discover" | "game";
+type Section = "home" | "quran" | "adhkar" | "prayer" | "discover" | "assistant" | "game";
 const sections: {id:Section; label:string; icon:typeof Home}[] = [
-  {id:"home",label:"الرئيسية",icon:Home},{id:"quran",label:"القرآن",icon:BookOpen},{id:"adhkar",label:"الأذكار",icon:MoonStar},{id:"discover",label:"اكتشف",icon:Compass},{id:"game",label:"رحلة النور",icon:Gamepad2}
+  {id:"home",label:"الرئيسية",icon:Home},{id:"quran",label:"القرآن",icon:BookOpen},{id:"adhkar",label:"الأذكار",icon:MoonStar},{id:"prayer",label:"الصلاة",icon:Clock3},{id:"discover",label:"اكتشف",icon:Compass},{id:"assistant",label:"المساعد",icon:Sparkles},{id:"game",label:"رحلة النور",icon:Gamepad2}
 ];
 
 function App() {
@@ -42,9 +43,11 @@ function App() {
     {menu&&<div className="mobile-drawer">{sections.map(s=><button key={s.id} onClick={()=>{setSection(s.id);setMenu(false)}}>{<s.icon size={18}/>} {s.label}</button>)}</div>}
     <main>
       {section==="home"&&<HomePage onNavigate={setSection} onGame={goGame} saved={saved.length}/>}
-      {section==="quran"&&<ContentPage icon={<BookOpen/>} eyebrow="نور يومك" title="القرآن الكريم" desc="مساحة هادئة لقراءة القرآن والتدبر وحفظ موضع القراءة." items={["متابعة القراءة","فهرس السور","التفسير ومعاني الكلمات","علاماتك المرجعية"]} />}
-      {section==="adhkar"&&<ContentPage icon={<MoonStar/>} eyebrow="طمأنينة القلب" title="الأذكار والأدعية" desc="أذكار مرتبة حسب الوقت والمناسبة، مع عرض المصدر والعدد." items={["أذكار الصباح","أذكار المساء","أذكار النوم","أدعية من القرآن والسنة"]}/>}
-      {section==="discover"&&<ContentPage icon={<Library/>} eyebrow="تعلّم واكتشف" title="مكتبة سكينة" desc="بوابتك إلى الحديث والسيرة والتفسير والكتب الإسلامية." items={["الأحاديث ومصادرها","السيرة النبوية","التفسير","المكتبة الإسلامية"]}/>}
+      {section==="quran"&&<QuranPage/>}
+      {section==="adhkar"&&<AdhkarPage/>}
+      {section==="prayer"&&<PrayerPage/>}
+      {section==="discover"&&<DiscoverPage/>}
+      {section==="assistant"&&<AssistantPage/>}
       {section==="game"&&<section className="game-view">
         {!finished?<><div className="game-head"><button className="back-link" onClick={()=>setSection("home")}><ArrowLeft size={16}/> العودة لسكينة</button><span className="eyebrow">NOOR JOURNEY · {world.number}</span><h1>رحلة النور</h1><p>اكتشف المعرفة خطوة بخطوة، واستمتع بالتحديات التعليمية.</p></div>
           <div className="game-layout"><aside className="world-list"><h3>عوالم الرحلة</h3>{worlds.map(w=><button key={w.id} className={activeWorld===w.id?"world-option selected":"world-option"} onClick={()=>{setActiveWorld(w.id);setLevel(0)}}><span className="world-symbol" style={{color:w.color}}>{w.icon}</span><span><b>{w.title}</b><small>{w.subtitle}</small></span><ChevronLeft size={16}/></button>)}</aside>
@@ -68,8 +71,9 @@ function HomePage({onNavigate,onGame,saved}:{onNavigate:(s:Section)=>void;onGame
  <section className="feature-grid">
   <Feature icon={<BookOpen/>} title="القرآن الكريم" desc="قراءة وتفسير ومتابعة موضعك" action={()=>onNavigate("quran")} tag="اقرأ وتدبّر"/>
   <Feature icon={<MoonStar/>} title="الأذكار والأدعية" desc="أذكار مرتبة ومصادر واضحة" action={()=>onNavigate("adhkar")} tag="اذكر واطمئن"/>
-  <Feature icon={<Clock3/>} title="مواقيت الصلاة" desc="إعدادات الصلاة والتنبيهات" action={()=>onNavigate("discover")} tag="قريبًا"/>
-  <Feature icon={<Library/>} title="المكتبة الإسلامية" desc="السيرة والحديث والكتب" action={()=>onNavigate("discover")} tag="اكتشف"/>
+  <Feature icon={<Clock3/>} title="مواقيت الصلاة" desc="مواقيت مدينتك واتجاه القبلة" action={()=>onNavigate("prayer")} tag="مواقيت"/>
+  <Feature icon={<Library/>} title="المكتبة الإسلامية" desc="مصادر موثوقة للتعلّم والقراءة" action={()=>onNavigate("discover")} tag="اكتشف"/>
+  <Feature icon={<Sparkles/>} title="مساعد سكينة" desc="إرشادات حول التطبيق ومصادره" action={()=>onNavigate("assistant")} tag="نسخة أولية"/>
  </section>
  <section className="noor-promo"><div className="promo-art"><span>✦</span><div className="promo-path"></div><div className="promo-gate">⌂</div></div><div className="promo-copy"><span className="eyebrow">عالم من المعرفة والمغامرة</span><h2>رحلة النور</h2><p>خمسة عوالم تعليمية، وألغاز ممتعة، وتحديات تكشف لك معلومات جديدة في كل خطوة.</p><button className="primary-btn" onClick={onGame}>ادخل الرحلة <ChevronLeft size={17}/></button></div><div className="promo-stat"><strong>05</strong><small>عوالم تعليمية</small><strong>50</strong><small>مرحلة مخططة</small></div></section>
  <section className="daily-card"><div className="daily-icon"><Heart size={21}/></div><div><span className="eyebrow">تذكير لطيف</span><h3>اجعل لك وقتًا هادئًا مع ما ينفعك</h3><p>اختر ما يناسب يومك، وتقدّم على مهل.</p></div><button className="text-btn" onClick={()=>onNavigate("adhkar")}>اذهب للأذكار <ChevronLeft size={16}/></button></section>
