@@ -1,8 +1,10 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, lazy, Suspense } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { BookOpen, Compass, MoonStar, Sparkles, Heart, Search, Menu, ChevronLeft, ChevronDown, Volume2, Sun, Library, Clock3, Gamepad2, Home, Settings2, CircleHelp, Check, X, ArrowLeft, Star, ShieldCheck } from "lucide-react";
 import { worlds, quiz } from "./gameData";
 import { QuranPage, AdhkarPage, PrayerPage, DiscoverPage, AssistantPage } from "./modules";
+
+const NoorScene = lazy(() => import("./NoorScene"));
 
 type Section = "home" | "quran" | "adhkar" | "prayer" | "discover" | "assistant" | "game";
 const sections: {id:Section; label:string; icon:typeof Home}[] = [
@@ -51,7 +53,7 @@ function App() {
       {section==="game"&&<section className="game-view">
         {!finished?<><div className="game-head"><button className="back-link" onClick={()=>setSection("home")}><ArrowLeft size={16}/> العودة لسكينة</button><span className="eyebrow">NOOR JOURNEY · {world.number}</span><h1>رحلة النور</h1><p>اكتشف المعرفة خطوة بخطوة، واستمتع بالتحديات التعليمية.</p></div>
           <div className="game-layout"><aside className="world-list"><h3>عوالم الرحلة</h3>{worlds.map(w=><button key={w.id} className={activeWorld===w.id?"world-option selected":"world-option"} onClick={()=>{setActiveWorld(w.id);setLevel(0)}}><span className="world-symbol" style={{color:w.color}}>{w.icon}</span><span><b>{w.title}</b><small>{w.subtitle}</small></span><ChevronLeft size={16}/></button>)}</aside>
-          <div className="stage-panel"><div className="world-banner" style={{"--world-color":world.color} as CSSProperties}><div className="banner-orb">{world.icon}</div><div><small>العالم {world.number}</small><h2>{world.title}</h2><p>{world.subtitle}</p></div><Sparkles className="banner-spark" size={42}/></div>
+          <div className="stage-panel"><div className="world-banner" style={{"--world-color":world.color} as CSSProperties}><div className="banner-orb">{world.icon}</div><Suspense fallback={<div className="noor-scene-placeholder">بوابة العالم</div>}><NoorScene tint={world.color}/></Suspense><div><small>العالم {world.number} · عالم ثلاثي الأبعاد</small><h2>{world.title}</h2><p>{world.subtitle}</p></div><Sparkles className="banner-spark" size={42}/></div>
             <div className="stage-title"><div><h3>مراحل العالم</h3><p>اختر مرحلة لبدء الاستكشاف</p></div><span className="stage-count">0 / 10 مكتملة</span></div>
             <div className="stage-grid">{world.stages.map((name,i)=><button key={name} className={i===0?"stage-card unlocked":"stage-card locked"} onClick={()=>{setLevel(i);if(i===0){setQuestion(0);setChoice(null)}}}><span className="stage-num">{i===0?<Sparkles size={17}/>:<span>{i+1}</span>}</span><b>{name}</b><small>{i===0?"متاحة الآن":"تُفتح بالتقدم"}</small></button>)}</div>
             <div className="notice"><ShieldCheck size={17}/> كل معلومة دينية في النسخة المنشورة يجب أن ترتبط بمصدر موثوق ومراجعة علمية.</div>
