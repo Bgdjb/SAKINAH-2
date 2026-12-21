@@ -3,7 +3,7 @@ import { BookOpen, Bookmark, BookmarkCheck, ChevronLeft, ChevronDown, Volume2, P
 
 type Surah = {number:number; name:string; englishName:string; numberOfAyahs:number; revelationType:string};
 type Ayah = {number:number; numberInSurah:number; text:string; audio?:string; juz?:number};
-const readStore = (key:string, fallback:string[] = []) => { try { return JSON.parse(localStorage.getItem(key)||"null") ?? fallback; } catch { return fallback; } };
+const readStore = <T,>(key:string, fallback:T):T => { try { return JSON.parse(localStorage.getItem(key)||"null") ?? fallback; } catch { return fallback; } };
 
 export function QuranPage(){
   const [surahs,setSurahs]=useState<Surah[]>([]);
