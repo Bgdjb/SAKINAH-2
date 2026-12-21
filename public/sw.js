@@ -1,5 +1,5 @@
-const CACHE = "sakinah-shell-v2";
-const DATA_CACHE = "sakinah-data-v1";
+const CACHE = "sakinah-shell-v3";
+const DATA_CACHE = "sakinah-data-v2";
 const CORE = ["./", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
