@@ -38,3 +38,7 @@ The app shell and previously opened Quran API responses may be cached by the ser
 ## 3D performance
 
 The Noor Journey portal is rendered with Three.js and loaded lazily only when the game view is opened. The current 3D scene is a visual prototype; its quiz, levels, progression, and remaining worlds still need complete authored educational content and testing.
+
+## Discover library
+
+The Discover screen groups external links for Quran/tafsir, hadith, seerah/fiqh/books, and prayer data. These are source links, not copied or bundled books. A link being listed does not certify every page or every opinion on that provider; verify the specific material, edition, attribution, and license before using it in-app. The app currently does not contain a complete in-app tafsir, hadith, seerah, or book collection.
