@@ -1,0 +1,12 @@
+{
+  "name": "SAKINAH | سكينة",
+  "short_name": "سكينة",
+  "description": "رفيقك إلى الطمأنينة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1915",
+  "theme_color": "#0d211c"
+}
